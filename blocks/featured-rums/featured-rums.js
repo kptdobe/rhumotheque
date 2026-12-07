@@ -6,7 +6,12 @@ export default async function decorate(block) {
     const a = row.querySelector('a');
     const cells = [...row.children];
     const reason = cells.find((c) => !c.querySelector('a')) || cells[1];
-    return { path: a ? new URL(a.href).pathname : '', title: a?.textContent.trim(), reason };
+    const picture = row.querySelector('picture');
+    const textCells = cells.filter((c) => !c.querySelector('picture'));
+    const reasonCell = textCells.find((c) => !c.querySelector('a')) || reason;
+    return {
+      path: a ? new URL(a.href).pathname : '', title: a?.textContent.trim(), reason: reasonCell, picture,
+    };
   }).filter((i) => i.path);
 
   let index = [];
@@ -21,7 +26,8 @@ export default async function decorate(block) {
     const li = document.createElement('li');
     const a = document.createElement('a');
     a.href = item.path;
-    if (rum.image) a.append(createOptimizedPicture(rum.image, item.title, false, [{ width: '600' }]));
+    if (item.picture) a.append(item.picture);
+    else if (rum.image) a.append(createOptimizedPicture(rum.image, item.title, false, [{ width: '600' }]));
     const body = document.createElement('div');
     body.className = 'featured-rums-body';
     const h3 = document.createElement('h3');
@@ -30,7 +36,7 @@ export default async function decorate(block) {
     meta.className = 'featured-rums-meta';
     meta.textContent = [rum.maison, rum.country].filter(Boolean).join(' · ');
     body.append(h3, meta);
-    if (item.reason) body.append(...item.reason.childNodes);
+    if (item.reason && item.reason !== item.picture?.closest('div')) body.append(...item.reason.childNodes);
     a.append(body);
     li.append(a);
     ul.append(li);

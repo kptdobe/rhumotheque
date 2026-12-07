@@ -18,3 +18,7 @@ footer .footer p {
     padding: 40px 32px 24px;
   }
 }
+
+.footer a:any-link {
+  color: var(--pine-color);
+}

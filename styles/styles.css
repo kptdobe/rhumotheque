@@ -12,17 +12,21 @@
 
 :root {
   /* colors */
-  --background-color: #fbf8f3;
-  --light-color: #f1ebe1;
-  --dark-color: #5b4a3a;
-  --text-color: #2a1d12;
+  --background-color: #f7efe2;
+  --light-color: #efe2cd;
+  --dark-color: #6b4a2e;
+  --text-color: #2b180b;
   --link-color: #9a4f17;
-  --link-hover-color: #6e3408;
-  --accent-color: #b8732e;
+  --link-hover-color: #5e2c08;
+  --accent-color: #c07a3a;
+  --char-color: #2b160a;
+  --pine-color: #f3dcb4;
+  --burn-shadow: inset 0 0 40px rgb(110 55 15 / 22%), 0 6px 18px rgb(60 30 10 / 14%);
 
   /* fonts */
   --body-font-family: roboto, roboto-fallback, sans-serif;
-  --heading-font-family: georgia, 'Times New Roman', serif;
+  --heading-font-family: playfair, georgia, serif;
+  --stencil-font-family: stencil, 'Courier New', monospace;
 
   /* body sizes */
   --body-font-size-m: 22px;
@@ -359,3 +363,92 @@ main .section.highlight {
 body.rum main > .section:first-of-type picture img {
   border-radius: 8px;
 }
+
+/* ---------- burnt pallet design ---------- */
+h1, h2, h3 {
+  letter-spacing: -0.01em;
+}
+
+main h2 {
+  position: relative;
+  padding-bottom: 12px;
+}
+
+main h2::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 72px;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--char-color), var(--accent-color));
+}
+
+a.button:any-link, button {
+  font-family: var(--stencil-font-family);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background-color: var(--char-color);
+  color: var(--pine-color);
+  border-radius: 4px;
+  box-shadow: 0 2px 0 var(--accent-color);
+}
+
+a.button:hover, a.button:focus, button:hover, button:focus {
+  background-color: var(--link-hover-color);
+}
+
+/* header on a light torched plank */
+header .nav-wrapper {
+  background: linear-gradient(rgb(43 22 10 / 55%), rgb(43 22 10 / 70%)), url('./wood-light.jpg') center / cover;
+  border-bottom: 4px solid var(--char-color);
+}
+
+header nav, header nav a:any-link {
+  color: var(--pine-color);
+}
+
+header nav .nav-brand a:any-link {
+  font-family: var(--stencil-font-family);
+  font-size: 26px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+header nav .nav-hamburger-icon, header nav .nav-hamburger-icon::before, header nav .nav-hamburger-icon::after {
+  background: var(--pine-color);
+}
+
+/* home hero: first section of the home page */
+body.home main > .section:first-of-type {
+  margin: 0;
+  max-width: none;
+  padding: 96px 32px 80px;
+  background: linear-gradient(180deg, rgb(43 22 10 / 35%), rgb(43 22 10 / 75%)), url('./wood-light.jpg') center / cover;
+  color: var(--pine-color);
+  text-align: center;
+}
+
+body.home main > .section:first-of-type h1 {
+  font-family: var(--stencil-font-family);
+  font-size: clamp(44px, 8vw, 96px);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0 0 24px;
+  color: #fff5e3;
+  text-shadow: 0 2px 0 rgb(0 0 0 / 35%);
+}
+
+body.home main > .section:first-of-type p {
+  max-width: 760px;
+  margin: 0 auto 12px;
+  font-size: var(--body-font-size-m);
+}
+
+/* footer: charred wood */
+footer {
+  background: linear-gradient(rgb(20 10 4 / 55%), rgb(20 10 4 / 75%)), url('./wood-dark.jpg') center / cover;
+  color: var(--pine-color);
+}
+
