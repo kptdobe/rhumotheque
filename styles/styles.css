@@ -411,9 +411,11 @@ header nav, header nav a:any-link {
 
 header nav .nav-brand a:any-link {
   font-family: var(--stencil-font-family);
-  font-size: 26px;
+  font-size: 24px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  white-space: nowrap;
+  text-decoration: none;
 }
 
 header nav .nav-hamburger-icon, header nav .nav-hamburger-icon::before, header nav .nav-hamburger-icon::after {
