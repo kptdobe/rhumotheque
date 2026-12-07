@@ -80,7 +80,7 @@ function buildWidgetAutoBlocks(main) {
  */
 export function getLanguage() {
   const seg = window.location.pathname.split('/')[1];
-  return ['fr', 'en'].includes(seg) ? seg : 'fr';
+  return ['fr', 'en'].includes(seg) ? seg : 'en';
 }
 
 /**
