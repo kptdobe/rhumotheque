@@ -10,6 +10,7 @@ import {
   loadSections,
   loadCSS,
   buildBlock,
+  getMetadata,
 } from './aem.js';
 
 if (window.trustedTypes && window.trustedTypes.createPolicy) {
@@ -74,6 +75,29 @@ function buildWidgetAutoBlocks(main) {
 }
 
 /**
+ * Returns the page language from the first path segment (fr or en).
+ * @returns {string}
+ */
+export function getLanguage() {
+  const seg = window.location.pathname.split('/')[1];
+  return ['fr', 'en'].includes(seg) ? seg : 'fr';
+}
+
+/**
+ * On rum pages, builds a rum-details block from the page metadata,
+ * placed right after the first section's description.
+ * @param {HTMLElement} main The main container element
+ */
+function buildRumDetails(main) {
+  if (getMetadata('template') !== 'rum') return;
+  const keys = ['maison', 'distillery', 'country', 'type', 'age', 'vintage', 'abv', 'volume', 'cask', 'flavors', 'intensity', 'sweetness'];
+  const rows = keys.map((k) => [k, getMetadata(k)]).filter(([, v]) => v);
+  const first = main.querySelector(':scope > div');
+  if (!first || !rows.length) return;
+  first.append(buildBlock('rum-details', rows.map(([k, v]) => [k, v])));
+}
+
+/**
  * Builds all synthetic blocks in a container element.
  * @param {Element} main The container element
  */
@@ -97,6 +121,7 @@ function buildAutoBlocks(main) {
       });
     }
     buildWidgetAutoBlocks(main);
+    buildRumDetails(main);
   } catch (error) {
     // eslint-disable-next-line no-console
     console.error('Auto Blocking failed', error);
@@ -160,7 +185,7 @@ export function decorateMain(main) {
  * @param {Element} doc The container element
  */
 async function loadEager(doc) {
-  document.documentElement.lang = 'en';
+  document.documentElement.lang = getLanguage();
   decorateTemplateAndTheme();
   const main = doc.querySelector('main');
   if (main) {

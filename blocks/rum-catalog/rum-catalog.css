@@ -1,0 +1,125 @@
+.rum-catalog-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: end;
+  margin-bottom: 16px;
+}
+
+.rum-catalog-filters input[type='search'] {
+  flex: 1 1 100%;
+  padding: 12px 16px;
+  font: inherit;
+  border: 1px solid var(--dark-color);
+  border-radius: 8px;
+  background: white;
+}
+
+.rum-catalog-filters label {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--body-font-size-xs);
+  color: var(--dark-color);
+}
+
+.rum-catalog-filters select {
+  padding: 8px;
+  font: inherit;
+  min-width: 180px;
+  border-radius: 8px;
+  border: 1px solid var(--dark-color);
+  background: white;
+}
+
+.rum-catalog-filters fieldset {
+  flex: 1 1 100%;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.rum-catalog-filters legend {
+  font-size: var(--body-font-size-xs);
+  color: var(--dark-color);
+  margin-bottom: 6px;
+}
+
+.rum-catalog-filters .rum-catalog-flavor {
+  display: inline-block;
+  margin: 0 6px 6px 0;
+}
+
+.rum-catalog-flavor input {
+  position: absolute;
+  opacity: 0;
+}
+
+.rum-catalog-flavor span {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--accent-color);
+  cursor: pointer;
+  color: var(--text-color);
+}
+
+.rum-catalog-flavor input:checked + span {
+  background: var(--accent-color);
+  color: white;
+}
+
+.rum-catalog-flavor input:focus-visible + span {
+  outline: 2px solid var(--link-color);
+}
+
+.rum-catalog-filters button {
+  margin: 0;
+}
+
+.rum-catalog-count {
+  font-weight: 600;
+}
+
+.rum-catalog-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 24px;
+}
+
+.rum-catalog-list a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.2s;
+}
+
+.rum-catalog-list a:hover {
+  transform: translateY(-4px);
+}
+
+.rum-catalog-list img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  display: block;
+}
+
+.rum-catalog-body {
+  padding: 12px 16px;
+}
+
+.rum-catalog-body h3 {
+  margin: 0 0 4px;
+  font-size: var(--heading-font-size-xs);
+}
+
+.rum-catalog-meta {
+  margin: 0;
+  font-size: var(--body-font-size-xs);
+  color: var(--dark-color);
+}

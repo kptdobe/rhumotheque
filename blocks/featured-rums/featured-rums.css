@@ -1,0 +1,39 @@
+.featured-rums ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 32px;
+}
+
+.featured-rums a {
+  display: block;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgb(0 0 0 / 8%);
+}
+
+.featured-rums img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  display: block;
+}
+
+.featured-rums-body {
+  padding: 16px 20px 20px;
+}
+
+.featured-rums-body h3 {
+  margin: 0 0 4px;
+}
+
+.featured-rums-meta {
+  margin: 0 0 8px;
+  color: var(--dark-color);
+  font-size: var(--body-font-size-xs);
+}

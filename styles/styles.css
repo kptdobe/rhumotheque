@@ -12,16 +12,17 @@
 
 :root {
   /* colors */
-  --background-color: white;
-  --light-color: #f8f8f8;
-  --dark-color: #505050;
-  --text-color: #131313;
-  --link-color: #3b63fb;
-  --link-hover-color: #1d3ecf;
+  --background-color: #fbf8f3;
+  --light-color: #f1ebe1;
+  --dark-color: #5b4a3a;
+  --text-color: #2a1d12;
+  --link-color: #9a4f17;
+  --link-hover-color: #6e3408;
+  --accent-color: #b8732e;
 
   /* fonts */
   --body-font-family: roboto, roboto-fallback, sans-serif;
-  --heading-font-family: roboto-condensed, roboto-condensed-fallback, sans-serif;
+  --heading-font-family: georgia, 'Times New Roman', serif;
 
   /* body sizes */
   --body-font-size-m: 22px;
@@ -322,4 +323,27 @@ main .section.highlight {
   background-color: var(--light-color);
   margin: 0;
   padding: 40px 0;
+}
+
+/* rum page */
+@media (width >= 900px) {
+  body.rum main > .section:first-of-type > div {
+    display: grid;
+    grid-template-columns: minmax(300px, 2fr) 3fr;
+    column-gap: 48px;
+    align-items: start;
+  }
+
+  body.rum main > .section:first-of-type h1 {
+    grid-column: 1 / -1;
+  }
+
+  body.rum main > .section:first-of-type p:has(picture) {
+    grid-row: 2 / span 3;
+    margin: 0;
+  }
+}
+
+body.rum main > .section:first-of-type picture img {
+  border-radius: 8px;
 }
