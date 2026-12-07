@@ -89,7 +89,7 @@ export function getLanguage() {
  * @param {HTMLElement} main The main container element
  */
 function buildRumDetails(main) {
-  if (getMetadata('template') !== 'rum') return;
+  if (getMetadata('template') !== 'rum' || main !== document.querySelector('main')) return;
   const keys = ['maison', 'distillery', 'country', 'type', 'age', 'vintage', 'abv', 'volume', 'cask', 'flavors', 'intensity', 'sweetness'];
   const rows = keys.map((k) => [k, getMetadata(k)]).filter(([, v]) => v);
   const first = main.querySelector(':scope > div');

@@ -327,11 +327,18 @@ main .section.highlight {
 
 /* rum page */
 @media (width >= 900px) {
-  body.rum main > .section:first-of-type > div {
+  body.rum main > .section:first-of-type {
     display: grid;
     grid-template-columns: minmax(300px, 2fr) 3fr;
     column-gap: 48px;
     align-items: start;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  body.rum main > .section:first-of-type > div {
+    display: contents;
   }
 
   body.rum main > .section:first-of-type h1 {
@@ -339,8 +346,13 @@ main .section.highlight {
   }
 
   body.rum main > .section:first-of-type p:has(picture) {
+    grid-column: 1;
     grid-row: 2 / span 3;
     margin: 0;
+  }
+
+  body.rum main > .section:first-of-type > div > :not(h1, p:has(picture)) {
+    grid-column: 2;
   }
 }
 
