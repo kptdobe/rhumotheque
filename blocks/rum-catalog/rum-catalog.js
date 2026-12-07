@@ -1,6 +1,7 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
 import { getLanguage } from '../../scripts/scripts.js';
 import { filterRums, split } from './filter.js';
+import loadRums from '../../scripts/rums.js';
 
 const I18N = {
   fr: {
@@ -38,12 +39,8 @@ function card(r) {
 
 export default async function decorate(block) {
   const t = I18N[getLanguage()] || I18N.en;
-  const link = block.querySelector('a');
-  const src = link ? new URL(link.href).pathname : `/${getLanguage()}/rums-index.json`;
   block.textContent = '';
-
-  const resp = await fetch(src);
-  const rums = resp.ok ? (await resp.json()).data : [];
+  const rums = await loadRums(getLanguage());
   rums.sort((a, b) => a.title.localeCompare(b.title));
   const sorted = (arr) => [...new Set(arr.filter(Boolean))].sort((a, b) => a.localeCompare(b));
   const uniq = (k) => sorted(rums.map((r) => r[k]));

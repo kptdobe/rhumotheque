@@ -1,5 +1,6 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
 import { getLanguage } from '../../scripts/scripts.js';
+import loadRums from '../../scripts/rums.js';
 
 export default async function decorate(block) {
   const items = [...block.children].map((row) => {
@@ -14,11 +15,7 @@ export default async function decorate(block) {
     };
   }).filter((i) => i.path);
 
-  let index = [];
-  try {
-    const resp = await fetch(`/${getLanguage()}/rums-index.json`);
-    if (resp.ok) index = (await resp.json()).data;
-  } catch { /* index is optional */ }
+  const index = await loadRums(getLanguage());
 
   const ul = document.createElement('ul');
   items.forEach((item) => {
